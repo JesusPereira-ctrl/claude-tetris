@@ -86,6 +86,10 @@ Después abre `http://localhost:8000` en el navegador.
 | `Espacio` | Hard drop (caída instantánea)     |
 | `P`       | Pausar / reanudar                 |
 
+### Tema claro / oscuro
+
+El juego arranca en **modo oscuro**. El interruptor `TEMA` del panel lateral cambia a **modo claro** y viceversa, incluso con el juego en pausa o en game over. El tema se define con variables CSS (`:root` y `:root[data-theme="light"]`) y no se guarda entre sesiones.
+
 ---
 
 ## Cómo funciona

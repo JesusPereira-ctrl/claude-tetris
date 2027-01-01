@@ -40,6 +40,29 @@ const overlayTitle = document.getElementById('overlay-title');
 const overlayScore = document.getElementById('overlay-score');
 const restartBtn = document.getElementById('restart-btn');
 
+const themeToggle = document.getElementById('theme-toggle');
+const themeToggleText = document.getElementById('theme-toggle-text');
+
+// Canvas colors read from CSS variables; refreshed only when the theme changes.
+const themeColors = { grid: '#22222e', highlight: 'rgba(255,255,255,0.12)' };
+
+function readThemeColors() {
+  const style = getComputedStyle(document.documentElement);
+  themeColors.grid = style.getPropertyValue('--grid').trim();
+  themeColors.highlight = style.getPropertyValue('--block-highlight').trim();
+}
+
+function setTheme(theme) {
+  const isLight = theme === 'light';
+  document.documentElement.dataset.theme = theme;
+  themeToggle.setAttribute('aria-checked', String(isLight));
+  themeToggleText.textContent = isLight ? 'Modo oscuro' : 'Modo claro';
+  themeToggle.setAttribute('aria-label', themeToggleText.textContent);
+  readThemeColors();
+  // Loop is cancelled while paused / game over, so repaint manually.
+  if (current && next) { draw(); drawNext(); }
+}
+
 let board, current, next, score, lines, level, paused, gameOver, lastTime, dropAccum, dropInterval, animId;
 
 function createBoard() {
@@ -163,13 +186,13 @@ function drawBlock(context, x, y, colorIndex, size, alpha) {
   context.fillStyle = color;
   context.fillRect(x * size + 1, y * size + 1, size - 2, size - 2);
   // highlight
-  context.fillStyle = 'rgba(255,255,255,0.12)';
+  context.fillStyle = themeColors.highlight;
   context.fillRect(x * size + 1, y * size + 1, size - 2, 4);
   context.globalAlpha = 1;
 }
 
 function drawGrid() {
-  ctx.strokeStyle = '#22222e';
+  ctx.strokeStyle = themeColors.grid;
   ctx.lineWidth = 0.5;
   for (let c = 1; c < COLS; c++) {
     ctx.beginPath();
@@ -301,4 +324,10 @@ document.addEventListener('keydown', e => {
 
 restartBtn.addEventListener('click', init);
 
+themeToggle.addEventListener('click', () => {
+  setTheme(document.documentElement.dataset.theme === 'light' ? 'dark' : 'light');
+  themeToggle.blur(); // keep Space as hard drop instead of re-activating the button
+});
+
+setTheme('dark');
 init();

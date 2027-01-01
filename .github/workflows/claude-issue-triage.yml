@@ -62,6 +62,12 @@ jobs:
 
             Lee el código del repositorio antes de diagnosticar. No modifiques nada.
 
+            El diagnosis se publica como comentario en el issue, así que escríbelo
+            en GitHub Flavored Markdown válido, que GitHub renderice bien: saltos
+            de línea reales (no "\n" literales), listas y casillas con su
+            sintaxis, bloques de código cerrados e indicando el lenguaje. No
+            envuelvas todo el diagnosis en un bloque de código.
+
             Devuelve:
             - labels: solo nombres que existan en .triage/labels.json y que apliquen
               claramente. Puede ser una lista vacía. No uses "wontfix".
